@@ -1,7 +1,7 @@
 import { IconArrowDown } from "./icons/IconArrowDown";
 import { IconArrowUp } from "./icons/IconArrowUp";
 // import for state
-import { useState } from "react";
+import { useState, useRef, useEffect, use } from "react";
 
 const base =
   "flex flex-row justify-between items-center " +
@@ -33,9 +33,39 @@ export function InputDropdown() {
     setIsOpen(false);
   };
 
+  //close dropdown when click outside
+  const dropdownRef = useRef(null);
+  //Close dropdown when press esc button
+  const triggerRef = useRef(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setIsOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+        triggerRef.current?.focus();
+      }
+    };
+
+    document.addEventListener("pointerdown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("pointerdown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen]);
+
   return (
-    <div className="relative max-w-90 md:max-w-120 w-full">
-      <button type="button" className={base} onClick={toggleDropdown} aria-expanded={isOpen}>
+    <div ref={dropdownRef} className="relative max-w-90 md:max-w-120 w-full">
+      <button ref={triggerRef} type="button" className={base} onClick={toggleDropdown} aria-expanded={isOpen}>
         <span className={selectedUnit ? "text-neutral-black" : "text-neutral-black-light-active"}>{selectedUnit ? selectedUnit.label : "From unit"}</span>
         {isOpen ? <IconArrowUp className="size-6 text-neutral-black" /> : <IconArrowDown className="size-6 text-neutral-black" />}
       </button>
