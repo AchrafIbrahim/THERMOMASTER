@@ -18,7 +18,7 @@ const temperatureUnits = [
   { label: "Kelvin", value: "K" },
 ];
 
-export function InputDropdown() {
+export function InputDropdown({ placeholder, value, onChange }) {
   //toggle dropdown variable
   const [isOpen, setIsOpen] = useState(false); //default condition is false
   //toggle
@@ -27,11 +27,12 @@ export function InputDropdown() {
   };
 
   //Select unit
-  const [selectedUnit, setSelectedUnit] = useState(null);
   const handleSelectUnit = (unit) => {
-    setSelectedUnit(unit);
+    onChange(unit.value);
     setIsOpen(false);
   };
+
+  const selectedUnit = temperatureUnits.find((unit) => unit.value === value);
 
   //close dropdown when click outside
   const dropdownRef = useRef(null);
@@ -66,7 +67,7 @@ export function InputDropdown() {
   return (
     <div ref={dropdownRef} className="relative max-w-90 md:max-w-120 w-full">
       <button ref={triggerRef} type="button" className={base} onClick={toggleDropdown} aria-expanded={isOpen}>
-        <span className={selectedUnit ? "text-neutral-black" : "text-neutral-black-light-active"}>{selectedUnit ? selectedUnit.label : "From unit"}</span>
+        <span className={selectedUnit ? "text-neutral-black" : "text-neutral-black-light-active"}>{selectedUnit ? selectedUnit.label : placeholder}</span>
         {isOpen ? <IconArrowUp className="size-6 text-neutral-black" /> : <IconArrowDown className="size-6 text-neutral-black" />}
       </button>
       {isOpen && (
