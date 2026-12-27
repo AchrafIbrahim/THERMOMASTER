@@ -1,16 +1,9 @@
-/*import { TaskForm } from "./components/TaskForm";
-import { TaskItem } from "./components/TaskItem";
-import { TaskList } from "./components/TaskList";
-import { useTasks } from "./hooks/useTasks";*/
 import { Button } from "./components/Button";
 import { InputField } from "./components/InputField";
 import { InputDropdown } from "./components/InputDropdown";
 import { useState } from "react";
 
 function App() {
-  //const {
-  /*tasks, addTask, toggleTask, deleteTask */
-  //} = useTasks();
   const [fromUnit, setFromUnit] = useState(null);
   const [toUnit, setToUnit] = useState(null);
 
