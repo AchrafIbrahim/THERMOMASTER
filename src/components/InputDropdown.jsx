@@ -65,7 +65,7 @@ export function InputDropdown({ placeholder, value, onChange }) {
   }, [isOpen]);
 
   return (
-    <div ref={dropdownRef} className="relative max-w-90 md:max-w-120 w-full">
+    <div ref={dropdownRef} className="relative min-w-0 w-full">
       <button ref={triggerRef} type="button" className={base} onClick={toggleDropdown} aria-expanded={isOpen}>
         <span className={selectedUnit ? "text-neutral-black" : "text-neutral-black-light-active"}>{selectedUnit ? selectedUnit.label : placeholder}</span>
         {isOpen ? <IconArrowUp className="size-6 text-neutral-black" /> : <IconArrowDown className="size-6 text-neutral-black" />}
