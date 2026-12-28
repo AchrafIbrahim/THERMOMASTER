@@ -1,5 +1,5 @@
 const base =
-  "block w-full min-w-0 min-h-12 " +
+  "block w-full h-12 " +
   "rounded-[10px] border-[0.5px] border-neutral-black-light-active " +
   "bg-white px-4 py-3 text-left text-neutral-black " +
   "placeholder:text-neutral-black-light-active " +
