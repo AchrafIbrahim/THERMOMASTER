@@ -3,7 +3,7 @@ import { InputField } from "./components/InputField";
 import { InputDropdown } from "./components/InputDropdown";
 import { useState } from "react";
 //Converter logic
-import { convertTemperature } from "./utils/tempConverter";
+import { convertTemperature, getConversionFormula } from "./utils/tempConverter";
 
 //Return unit symbol
 const unitSymbols = {
@@ -64,11 +64,13 @@ function App() {
     try {
       const numericTemperature = Number(temperature);
       const converted = convertTemperature(numericTemperature, fromUnit, toUnit);
+      const formula = getConversionFormula(numericTemperature, fromUnit, toUnit);
       setResult({
         inputValue: numericTemperature,
         fromUnit,
         outputValue: converted,
         toUnit,
+        formula,
       });
     } catch (err) {
       setErrors((prev) => ({
@@ -145,11 +147,17 @@ function App() {
               Convert
             </Button>
           </form>
-          <div className="mt-4 flex min-h-16 w-full items-center justify-center rounded-[10px] border border-dashed border-neutral-black-light-active px-4 py-3 text-center">
+          <div className="mt-4 flex min-h-24 w-full flex-col items-center justify-center gap-3 rounded-[10px] border border-dashed border-neutral-black-light-active px-4 py-5 text-center">
             {result !== null ? (
-              <p className="text-neutral-black text-body-xl">
-                {result.inputValue} {unitSymbols[result.fromUnit]} is {result.outputValue.toFixed(2)} {unitSymbols[result.toUnit]}
-              </p>
+              <>
+                {/* Conversion Result */}
+                <p className="text-body-xl text-neutral-black">
+                  {result.inputValue} {unitSymbols[result.fromUnit]} is {result.outputValue.toFixed(2)} {unitSymbols[result.toUnit]}
+                </p>
+
+                {/* Conversion Formula */}
+                {result.formula && <p className="text-body-small text-semantic-neutral">Formula: {result.formula}</p>}
+              </>
             ) : (
               <p className="text-neutral-black-light-active">Result shows here</p>
             )}
