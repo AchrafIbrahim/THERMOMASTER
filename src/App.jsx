@@ -4,39 +4,10 @@ import { InputDropdown } from "./components/InputDropdown";
 import { useState } from "react";
 //Converter logic
 import { convertTemperature, getConversionFormula } from "./utils/tempConverter";
-
-//Return unit symbol
-const unitSymbols = {
-  C: "°C",
-  R: "°R",
-  F: "°F",
-  K: "K",
-};
-
-//validate inputfield
-function validateTemperatureForm(temperature, fromUnit, toUnit) {
-  const newErrors = {
-    temperature: "",
-    fromUnit: "",
-    toUnit: "",
-  };
-
-  if (temperature.trim() === "") {
-    newErrors.temperature = "Please enter temperature value.";
-  } else if (!Number.isFinite(Number(temperature))) {
-    newErrors.temperature = "Please enter a valid number.";
-  }
-
-  if (!fromUnit) {
-    newErrors.fromUnit = "Select source unit.";
-  }
-
-  if (!toUnit) {
-    newErrors.toUnit = "Select target unit.";
-  }
-
-  return newErrors;
-}
+//Temperature unit variabel
+import { temperatureUnits, unitSymbols } from "./constants/temperatureUnits";
+//Validate
+import { validateTemperatureForm } from "./utils/temperatureValidation";
 
 function App() {
   const [fromUnit, setFromUnit] = useState(null);

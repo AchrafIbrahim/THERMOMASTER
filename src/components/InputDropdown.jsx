@@ -2,6 +2,8 @@ import { IconArrowDown } from "./icons/IconArrowDown";
 import { IconArrowUp } from "./icons/IconArrowUp";
 // import for state
 import { useState, useRef, useEffect, use } from "react";
+// import temperature unit variabel
+import { temperatureUnits } from "../constants/temperatureUnits";
 
 const base =
   "flex flex-row justify-between items-center " +
@@ -10,13 +12,6 @@ const base =
   "focus:outline-hidden focus:border-neutral-black focus:border-[0.5px] transition-colors";
 
 const basedropdownMenu = "absolute top-full left-0 z-10 " + "w-full overflow-hidden rounded-[10px] " + "border-[0.5px] border-neutral-black " + "bg-neutral-white text-neutral-black";
-
-const temperatureUnits = [
-  { label: "Celsius", value: "C" },
-  { label: "Réaumur", value: "R" },
-  { label: "Fahrenheit", value: "F" },
-  { label: "Kelvin", value: "K" },
-];
 
 export function InputDropdown({ placeholder, value, onChange }) {
   //toggle dropdown variable
