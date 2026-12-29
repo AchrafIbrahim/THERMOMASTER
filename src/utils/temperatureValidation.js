@@ -20,7 +20,7 @@ export function validateTemperatureForm(temperature, fromUnit, toUnit) {
     errors.toUnit = "Select target unit.";
   }
 
-  //validate abs zero
+  //validate min threshold
   if (!errors.temperature && !errors.fromUnit) {
     const selectedUnit = temperatureUnits.find((unit) => unit.value === fromUnit);
     const numericTemperature = Number(temperature);
