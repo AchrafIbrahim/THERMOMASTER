@@ -56,7 +56,7 @@ function App() {
       <div className="flex w-full max-w-5xl flex-col items-center gap-8">
         <h1 className="text-title-xl text-center text-neutral-black">THERMOMASTER</h1>
         <div className="w-full max-w-3xl">
-          <form onSubmit={handleSubmit} className="grid w-full grid-cols-2 gap-3 md:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto] lg:items-start">
+          <form onSubmit={handleSubmit} className="grid w-full grid-cols-2 gap-3 lg:grid-cols-[1fr_1fr_1fr_auto] lg:items-start">
             <div className="col-span-2 min-w-0 lg:col-span-1">
               <InputField
                 type="number"
@@ -73,9 +73,13 @@ function App() {
                   }));
                 }}
               />
-              <p id="temperature-error" className="mt-1 h-5 text-xs text-semantic-error" role={errors.temperature ? "alert" : undefined}>
-                {errors.temperature}
-              </p>
+              <div className="lg:mt-1 lg:min-h-5">
+                {errors.temperature && (
+                  <p id="temperature-error" className="mt-1 text-xs text-semantic-error lg:mt-0" role="alert">
+                    {errors.temperature}
+                  </p>
+                )}
+              </div>
             </div>
             <div className="min-w-0">
               <InputDropdown
@@ -91,9 +95,13 @@ function App() {
                   }));
                 }}
               />
-              <p className="mt-1 h-5 text-xs text-semantic-error" role={errors.fromUnit ? "alert" : undefined}>
-                {errors.fromUnit}
-              </p>
+              <div className="lg:mt-1 lg:min-h-5">
+                {errors.fromUnit && (
+                  <p id="temperature-error" className="mt-1 text-xs text-semantic-error lg:mt-0" role="alert">
+                    {errors.fromUnit}
+                  </p>
+                )}
+              </div>
             </div>
             <div className="min-w-0">
               <InputDropdown
@@ -109,9 +117,13 @@ function App() {
                   }));
                 }}
               />
-              <p className="mt-1 h-5 text-xs text-semantic-error" role={errors.toUnit ? "alert" : undefined}>
-                {errors.toUnit}
-              </p>
+              <div className="lg:mt-1 lg:min-h-5">
+                {errors.toUnit && (
+                  <p id="temperature-error" className="mt-1 text-xs text-semantic-error lg:mt-0" role="alert">
+                    {errors.toUnit}
+                  </p>
+                )}
+              </div>
             </div>
 
             <Button type="submit" className="col-span-2 lg:col-span-1">
