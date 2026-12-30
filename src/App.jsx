@@ -147,7 +147,7 @@ function App() {
           </div>
         </div>
       </div>
-      <footer className="mt-auto pt-12 text-center text-caption-small"> Designed by Ibrah Maula</footer>
+      <footer className="mt-auto pt-12 text-center text-caption-small"> Design by Ibrah Maula</footer>
     </main>
   );
 }
