@@ -22,3 +22,28 @@ describe("Input validation - Positive", () => {
     });
   });
 });
+
+//Negative unit test with min threshold
+describe("Input Validation - Negative", () => {
+  const invalidCases = [
+    //empty and invalid temp value
+    ["", "C", "F", "temperature"],
+    ["  ", "C", "F", "temperature"],
+    ["abc", "C", "F", "temperature"],
+    ["123abc", "C", "F", "temperature"],
+    //below threshold
+    ["-274", "C", "F", "temperature"],
+    ["-219", "R", "F", "temperature"],
+    ["-460", "F", "F", "temperature"],
+    ["-1", "K", "F", "temperature"],
+    //missing unit
+    ["24", "C", "", "tomUnit"],
+    ["24", "", "R", "fromUnit"],
+    ["24", "", "", "fromUnit"],
+  ];
+
+  it.each(invalidCases)("%s - should reject invalid input", (temperature, fromUnit, toUnit, errorField) => {
+    const result = validateTemperatureForm(temperature, fromUnit, toUnit);
+    expect(result[errorField]).not.toBe("");
+  });
+});
